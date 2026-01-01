@@ -19,4 +19,7 @@ public record Book(
     Language language,
     String filePath
 ) {
+    public Book {
+        uploadDate = LocalDateTime.now();
+    }
 }

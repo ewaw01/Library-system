@@ -26,7 +26,7 @@ public class LibraryController {
     public ResponseEntity<Book> addBook(
             @RequestBody @Valid Book book
     ) {
-        log.info("Adding new book: " + book);
+        log.info("Called method addBook. Book: " + book);
 
         return ResponseEntity.status(201).body(libraryService.addBook(book));
     }
@@ -41,7 +41,7 @@ public class LibraryController {
         @RequestParam(name = "pageNum", required = false) Integer pageNum,
         @RequestParam(name = "pageSize", required = false) Integer pageSize
     ){
-        log.info("Finding all books by filter");
+        log.info("Called method findBooksByFilter");
 
         BookSearchFilter filter = new BookSearchFilter(
                 id,
@@ -54,6 +54,16 @@ public class LibraryController {
         );
 
         return ResponseEntity.ok().body(libraryService.searchAllByFilter(filter));
+    }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Book> updateBook(
+            @PathVariable("id") Long id,
+            @RequestBody @Valid Book updatedBook
+    ) {
+        log.info("Called method updateBook with id: " + id);
+
+        return ResponseEntity.ok().body(libraryService.updateBook(id, updatedBook));
     }
 
 }
