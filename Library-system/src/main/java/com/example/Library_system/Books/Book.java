@@ -11,15 +11,13 @@ public record Book(
     String author,
     @Min(value = 1, message = "Page count must be at least 1")
     Long pageCount,
-    @NotNull
-    @PastOrPresent
     LocalDateTime uploadDate,
     @NotNull
     Long uploaderId,
     Language language,
     String filePath
 ) {
-    public Book {
-        uploadDate = LocalDateTime.now();
-    }
+//    public Book {
+//        uploadDate = LocalDateTime.now();
+//    }
 }

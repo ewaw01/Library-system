@@ -1,23 +1,24 @@
-package com.example.Library_system;
+package com.example.Library_system.Services;
 
 import com.example.Library_system.Books.Book;
 import com.example.Library_system.Books.BookEntity;
 import com.example.Library_system.Books.BookMapper;
 import com.example.Library_system.Books.BookSearchFilter;
+import com.example.Library_system.LibraryRepository;
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.validation.Valid;
-import org.jspecify.annotations.Nullable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class LibraryService {
-    private LibraryRepository repository;
+    private final LibraryRepository repository;
 
-    private BookMapper mapper;
+    private final BookMapper mapper;
 
     public LibraryService(LibraryRepository libraryRepository , BookMapper mapper) {
         this.repository = libraryRepository;
@@ -29,18 +30,17 @@ public class LibraryService {
     ) {
         if(book.id() != null) throw new IllegalStateException("Cannot set the id of a book");
 
-        var entity = mapper.toEntity(book);
+        BookEntity entity = mapper.toEntity(book);
+        entity.setUploadDate(LocalDateTime.now());
 
-        var savedEntity = repository.save(entity);
-
-        return mapper.toDomain(savedEntity);
+        return mapper.toDomain(repository.save(entity));
     }
 
     public List<Book> searchAllByFilter(
             BookSearchFilter filter
     ) {
         int pageSize = filter.pageSize() != null ?
-                filter.pageSize() : 10;
+                filter.pageSize() : 6;
         int pageNumber = filter.pageNum() != null ?
                 filter.pageNum() : 0;
 
@@ -55,7 +55,7 @@ public class LibraryService {
                 pageable
         );
 
-        return pageResult.getContent().stream()
+        return pageResult.stream()
                 .map(mapper::toDomain)
                 .toList();
     }
@@ -80,5 +80,13 @@ public class LibraryService {
         ));
 
         return mapper.toDomain(newBook);
+    }
+
+    public Void deleteBook(
+            Long id
+    ) {
+        repository.deleteById(id);
+
+        return null;
     }
 }

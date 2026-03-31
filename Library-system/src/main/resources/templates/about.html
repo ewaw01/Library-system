@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} ?: 'О нас'">О библиотеке</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .about-hero {
+            background: linear-gradient(135deg, #667eea 0%, #1976d2 100%);
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .tech-badge {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<!-- Навигация (такая же как на других страницах) -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-book me-2"></i>Библиотека
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        <i class="bi bi-house me-1"></i>Главная
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/web/books">
+                        <i class="bi bi-book me-1"></i>Книги
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/web/books/add">
+                        <i class="bi bi-plus-circle me-1"></i>Добавить
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/about">
+                        <i class="bi bi-info-circle me-1"></i>О нас
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Герой-секция -->
+<section class="about-hero">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="bi bi-info-circle me-3"></i>
+            <span th:text="${libraryName}">Библиотека</span>
+        </h1>
+        <p class="lead mb-4" th:text="${description}">
+            Современная платформа для управления коллекцией книг
+        </p>
+        <p class="mb-0">
+            Основана в <span th:text="${foundedYear}">2023</span> году
+        </p>
+    </div>
+</section>
+
+<!-- Основной контент -->
+<div class="container">
+
+    <!-- О проекте -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="card feature-card">
+                <div class="card-body">
+                    <h2 class="card-title mb-4">
+                        <i class="bi bi-book text-primary me-2"></i>
+                        О нашем проекте
+                    </h2>
+                    <p class="card-text">
+                        <span th:text="${libraryName}">Библиотека</span> - это современная веб-платформа,
+                        разработанная для удобного управления коллекцией книг.
+                        Наша цель - сделать процесс каталогизации, поиска и организации книг
+                        максимально простым и эффективным.
+                    </p>
+                    <p class="card-text">
+                        С помощью нашей системы вы можете:
+                    </p>
+                    <ul>
+                        <li>Добавлять новые книги в цифровую коллекцию</li>
+                        <li>Искать книги по автору, названию или языку</li>
+                        <li>Редактировать информацию о книгах</li>
+                        <li>Организовывать книги в удобном формате</li>
+                        <li>Получать доступ к вашей библиотеке с любого устройства</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Статистика -->
+    <h2 class="text-center mb-4">
+        <i class="bi bi-bar-chart text-primary me-2"></i>
+        Наша статистика
+    </h2>
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="stats-card">
+                <div class="mb-3">
+                    <i class="bi bi-book display-4 text-primary"></i>
+                </div>
+                <h3 th:text="${totalBooks}">158</h3>
+                <p class="text-muted">Книг в библиотеке</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="stats-card">
+                <div class="mb-3">
+                    <i class="bi bi-person display-4 text-success"></i>
+                </div>
+                <h3 th:text="${totalAuthors}">42</h3>
+                <p class="text-muted">Авторов</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="stats-card">
+                <div class="mb-3">
+                    <i class="bi bi-people display-4 text-warning"></i>
+                </div>
+                <h3 th:text="${activeUsers}">127</h3>
+                <p class="text-muted">Активных пользователей</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Технологии -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h3 class="mb-0">
+                        <i class="bi bi-cpu me-2"></i>
+                        Используемые технологии
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text mb-4">
+                        Проект разработан с использованием современных технологий:
+                    </p>
+                    <div class="d-flex flex-wrap">
+                            <span th:each="tech : ${technologies}"
+                                  class="tech-badge">
+                                <i class="bi bi-check-circle me-1"></i>
+                                <span th:text="${tech}">Технология</span>
+                            </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Контакты -->
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="contact-info">
+                <h3 class="mb-4">
+                    <i class="bi bi-envelope text-primary me-2"></i>
+                    Контактная информация
+                </h3>
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <i class="bi bi-envelope me-2"></i>
+                        <strong>Email:</strong>
+                        <a th:href="'mailto:' + ${contactEmail}"
+                           th:text="${contactEmail}">
+                            info@library-system.com
+                        </a>
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-telephone me-2"></i>
+                        <strong>Телефон:</strong>
+                        <span th:text="${contactPhone}">+7 (999) 123-45-67</span>
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-geo-alt me-2"></i>
+                        <strong>Адрес:</strong>
+                        <span th:text="${address}">г. Москва, ул. Книжная, д. 15</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="contact-info">
+                <h3 class="mb-4">
+                    <i class="bi bi-clock text-primary me-2"></i>
+                    Режим работы
+                </h3>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <strong>Понедельник - Пятница:</strong> 9:00 - 18:00
+                    </li>
+                    <li class="mb-2">
+                        <strong>Суббота:</strong> 10:00 - 16:00
+                    </li>
+                    <li class="mb-2">
+                        <strong>Воскресенье:</strong> Выходной
+                    </li>
+                </ul>
+                <p class="mt-4">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Техническая поддержка доступна в рабочее время
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Разработчики -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h3 class="mb-0">
+                        <i class="bi bi-code-slash me-2"></i>
+                        О разработке
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Этот проект был разработан как учебное приложение для демонстрации
+                        возможностей Spring Boot и современных веб-технологий.
+                    </p>
+                    <p>
+                        Исходный код проекта доступен для изучения и может быть использован
+                        в качестве примера для создания подобных систем.
+                    </p>
+                    <div class="mt-3">
+                        <a href="https://github.com/example/library-system"
+                           class="btn btn-outline-primary me-2">
+                            <i class="bi bi-github me-1"></i> GitHub
+                        </a>
+                        <a href="/web/books" class="btn btn-primary">
+                            <i class="bi bi-book me-1"></i> Перейти к книгам
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Подвал -->
+<footer class="bg-light py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5>
+                    <i class="bi bi-book me-2"></i>
+                    <span th:text="${libraryName}">Библиотека</span>
+                </h5>
+                <p class="text-muted mb-0" th:text="${description}">
+                    Управление коллекцией книг
+                </p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="text-muted mb-0">
+                    &copy; <span th:text="${foundedYear}">2023</span>-
+                    <span th:text="${currentYear}">2023</span>
+                    <span th:text="${libraryName}">Библиотека</span>
+                </p>
+                <p class="text-muted mb-0">
+                    <a href="/" class="text-muted">Главная</a> |
+                    <a href="/web/books" class="text-muted">Книги</a> |
+                    <a href="/about" class="text-muted">О нас</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

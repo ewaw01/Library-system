@@ -1,0 +1,222 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title} ?: 'Библиотека'">Библиотека</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        .header-custom {
+            background: linear-gradient(135deg, rgb(13, 110, 253), #9bc3fe);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-link-custom {
+            color: white !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .nav-link-custom:hover {
+            background-color: rgba(255,255,255,0.15);
+            transform: translateY(-1px);
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            padding: 80px 0;
+            margin-top: -1px;
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+<!-- Навигация -->
+<nav class="navbar navbar-expand-lg header-custom">
+    <div class="container">
+        <!-- Логотип -->
+        <a class="navbar-brand brand" href="/">
+            <i class="bi bi-book me-2"></i>Библиотека
+        </a>
+
+        <!-- Кнопка для мобильных -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Меню -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom active" href="/">
+                        <i class="bi bi-house me-1"></i>Главная
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom" href="/web/books">
+                        <i class="bi bi-book me-1"></i>Все книги
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom" href="/web/books/add">
+                        <i class="bi bi-plus-circle me-1"></i>Добавить книгу
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom" href="/about">
+                        <i class="bi bi-info-circle me-1"></i>О нас
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Герой-секция -->
+<section class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="bi bi-book text-primary"></i> Добро пожаловать в библиотеку!
+        </h1>
+        <p class="lead mb-4">
+            Управляйте своей коллекцией книг легко и удобно. Добавляйте, ищите и организуйте ваши книги.
+        </p>
+        <div class="mt-4">
+            <a href="/web/books" class="btn btn-primary btn-lg me-3">
+                <i class="bi bi-book me-1"></i> Смотреть все книги
+            </a>
+            <a href="/web/books/add" class="btn btn-success btn-lg">
+                <i class="bi bi-plus-circle me-1"></i> Добавить книгу
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Основной контент -->
+<div class="container my-5">
+    <h2 class="text-center mb-5">Возможности нашей библиотеки</h2>
+
+    <div class="row g-4">
+        <!-- Карточка 1 -->
+        <div class="col-md-4">
+            <div class="card feature-card shadow-sm">
+                <div class="card-body">
+                    <div class="mb-4">
+                        <i class="bi bi-search display-4 text-primary"></i>
+                    </div>
+                    <h3 class="card-title">Умный поиск</h3>
+                    <p class="card-text">
+                        Находите книги по автору, названию или языку. Быстрый и удобный поиск по всей коллекции.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="col-md-4">
+            <div class="card feature-card shadow-sm">
+                <div class="card-body">
+                    <div class="mb-4">
+                        <i class="bi bi-plus-circle display-4 text-success"></i>
+                    </div>
+                    <h3 class="card-title">Легкое добавление</h3>
+                    <p class="card-text">
+                        Добавляйте новые книги в вашу коллекцию через удобную веб-форму. Всего несколько кликов!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="col-md-4">
+            <div class="card feature-card shadow-sm">
+                <div class="card-body">
+                    <div class="mb-4">
+                        <i class="bi bi-pencil display-4 text-warning"></i>
+                    </div>
+                    <h3 class="card-title">Редактирование</h3>
+                    <p class="card-text">
+                        Обновляйте информацию о книгах в любое время. Исправляйте данные и добавляйте новую информацию.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопки API -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h4 class="mb-0"><i class="bi bi-code-slash me-2"></i>Для разработчиков</h4>
+                </div>
+                <div class="card-body">
+                    <p>Также доступен REST API для интеграции с другими приложениями:</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="/api/books" class="btn btn-outline-primary">
+                            <i class="bi bi-json me-1"></i> Просмотреть API
+                        </a>
+                        <a href="/web/books" class="btn btn-outline-secondary">
+                            <i class="bi bi-browser-edge me-1"></i> Веб-интерфейс
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Подвал -->
+<footer class="bg-light py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5><i class="bi bi-book me-2"></i> Библиотека</h5>
+                <p class="text-muted mb-0">Управление коллекцией книг</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="text-muted mb-0">© 2026 Библиотека. Все права защищены.</p>
+                <p class="text-muted mb-0">
+                    <a href="/" class="text-muted">Главная</a> |
+                    <a href="/web/books" class="text-muted">Книги</a> |
+                    <a href="/about" class="text-muted">О нас</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

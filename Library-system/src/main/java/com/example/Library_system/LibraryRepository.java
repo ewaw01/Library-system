@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 
 public interface LibraryRepository extends JpaRepository<BookEntity, Long> {
     @Query("""
-    SELECT b FROM BookEntity b
+        SELECT b FROM BookEntity b
         WHERE (:id IS NULL OR b.id = :id) AND
         (CAST(:author AS string) IS NULL OR b.author = :author) AND
         (CAST(:uploadDate AS timestamp) IS NULL OR b.uploadDate = :uploadDate) AND
@@ -26,4 +26,5 @@ public interface LibraryRepository extends JpaRepository<BookEntity, Long> {
             @Param("language") Language language,
             Pageable pageable
     );
+
 }
