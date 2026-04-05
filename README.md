@@ -16,10 +16,10 @@
 - Валидация данных и глобальная обработка ошибок
 
 ## Запуск
-git clone https://github.com/ewaw01/Library-system.git
-cd Library-system
-Создать БД: CREATE DATABASE library_db;
-./mvnw spring-boot:run
+- git clone https://github.com/ewaw01/Library-system.git
+- cd Library-system
+- Создать БД: CREATE DATABASE library_db;
+- ./mvnw spring-boot:run
 
 ## API (базовый URL: /api/books)
 * POST /add - добавить книгу
